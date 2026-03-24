@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap');
+
+@theme {
+  --color-racing-red: #dc143c;
+  --color-racing-blue: #0066ff;
+  --color-racing-gold: #ffd700;
+  --color-carbon-50: #f9f9f9;
+  --color-carbon-100: #f3f3f3;
+  --color-carbon-200: #e8e8e8;
+  --color-carbon-300: #d4d4d4;
+  --color-carbon-400: #a1a1a1;
+  --color-carbon-500: #6d6d6d;
+  --color-carbon-600: #4a4a4a;
+  --color-carbon-700: #3a3a3a;
+  --color-carbon-800: #2a2a2a;
+  --color-carbon-900: #1a1a1a;
+  --color-carbon-950: #0f0f0f;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-carbon-950 text-carbon-100;
+    font-family: Inter, system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: Sora, system-ui, sans-serif;
+    @apply font-bold tracking-tight;
+  }
+
+  h1 {
+    @apply text-5xl md:text-6xl lg:text-7xl;
+  }
+
+  h2 {
+    @apply text-4xl md:text-5xl;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  button {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  button:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  a {
+    @apply text-racing-blue hover:text-racing-red transition-colors;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-carbon-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-carbon-600 rounded hover:bg-carbon-500;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-carbon-900 border border-carbon-700;
+    backdrop-filter: blur(10px);
+    background-color: rgba(26, 26, 26, 0.4);
+    border-color: rgba(58, 58, 58, 0.3);
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-racing-red to-racing-blue bg-clip-text text-transparent;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
